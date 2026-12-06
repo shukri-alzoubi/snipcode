@@ -1,4 +1,6 @@
 @layer components {
+
+    /* --- Buttons --- */
     .btn {
         @apply px-5 py-1.5 rounded-lg text-sm font-medium cursor-pointer;
         @apply transition-colors duration-150;
@@ -46,5 +48,10 @@
 
     .btn-lg {
         @apply px-6 py-2 text-base;
+    }
+
+    /* --- Cards --- */
+    .card {
+        @apply bg-surface p-5 border border-border rounded-xl shadow-sm;
     }
 }
