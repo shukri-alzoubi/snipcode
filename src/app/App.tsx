@@ -1,9 +1,7 @@
-import Logo from '../components/layout/logo.component';
+import Sidebar from '../components/layout/sidebar.layout';
 
 export default function App() {
     return (
-        <main className="container">
-            <Logo />
-        </main>
+        <Sidebar />
     )
 }

@@ -133,6 +133,39 @@
     .logo {
         @apply flex items-center gap-2;
     }
+
+
+    /* --- Sidebar --- */
+    .sidebar {
+        @apply flex flex-col gap-8;
+        @apply w-64 min-h-screen shrink-0;
+        @apply bg-surface border-r border-border p-4;
+    }
+
+    .sidebar-nav {
+        @apply flex flex-col gap-1;
+    }
+
+    .sidebar-nav small{
+        @apply uppercase font-semibold tracking-wider px-3 mb-2
+    }
+
+    .sidebar-link {
+        @apply flex items-center gap-3;
+        @apply px-3 py-3 rounded-lg;
+        @apply text-sm font-medium text-muted;
+        @apply hover:bg-primary/10 hover:text-primary;
+        @apply transition-colors duration-150;
+    }
+
+    .sidebar-link.active{
+        @apply bg-primary/10 text-primary;
+    }
+
+    .sidebar-footer {
+        @apply border-t border-border pt-4 text-xs text-muted;
+        @apply mt-auto;
+    }
 }
 
 @utility container {
