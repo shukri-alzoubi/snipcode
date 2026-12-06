@@ -1,0 +1,50 @@
+@layer components {
+    .btn {
+        @apply px-5 py-1.5 rounded-lg text-sm font-medium cursor-pointer;
+        @apply transition-colors duration-150;
+        @apply transition-all active:scale-98;
+        @apply disabled:opacity-50 disabled:cursor-not-allowed;
+        @apply focus-visible:outline-2;
+        @apply focus-visible:outline-offset-2;
+        @apply focus-visible:outline-primary;
+        @apply inline-flex items-center justify-center gap-2;
+    }
+
+    .btn-primary {
+        @apply bg-primary text-white;
+        @apply enabled:hover:bg-primary-hover;
+
+    }
+
+    .btn-secondary {
+        @apply bg-secondary text-white;
+        @apply enabled:hover:bg-secondary-hover;
+    }
+
+    .btn-warning {
+        @apply bg-warning text-gray-900;
+        @apply enabled:hover:bg-warning-hover;
+    }
+
+    .btn-error {
+        @apply bg-error text-white;
+        @apply enabled:hover:bg-error-hover;
+    }
+
+    .btn-body {
+        @apply bg-body text-content border border-border;
+        @apply enabled:hover:bg-body-hover;
+    }
+
+    .btn-sm {
+        @apply px-4 py-1 text-xs;
+    }
+
+    .btn-md {
+        @apply px-5 py-1.5 text-sm;
+    }
+
+    .btn-lg {
+        @apply px-6 py-2 text-base;
+    }
+}

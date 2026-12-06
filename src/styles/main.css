@@ -2,3 +2,71 @@
 @import "./components.css";
 
 @custom-variant hover (&:hover);
+
+@theme inline {
+    --color-primary: var(--color-violet-600);
+    --color-secondary: var(--color-slate-500);
+    --color-warning: var(--color-amber-500);
+    --color-error: var(--color-red-600);
+
+    --color-body: var(--color-gray-50);
+    --color-surface: var(--color-white);
+    --color-border: var(--color-gray-200);
+    --color-content: var(--color-gray-700);
+    --color-muted: var(--color-gray-500);
+
+    --color-heading: var(--color-gray-900);
+
+    --color-primary-hover: var(--color-violet-700);
+    --color-secondary-hover: var(--color-slate-600);
+    --color-warning-hover: var(--color-amber-600);
+    --color-error-hover: var(--color-red-700);
+    --color-body-hover: var(--color-gray-200);
+}
+
+@layer base {
+    body {
+        @apply bg-body text-content font-sans antialiased;
+    }
+
+    p {
+        @apply text-sm leading-relaxed;
+
+        small {
+            @apply text-xs text-muted;
+        }
+    }
+
+    h1 {
+        @apply text-3xl font-bold;
+    }
+
+    h2 {
+        @apply text-2xl font-semibold;
+    }
+
+    h3 {
+        @apply text-xl font-semibold;
+    }
+
+    h4 {
+        @apply text-lg font-medium;
+    }
+
+    h5 {
+        @apply text-base font-medium;
+    }
+
+    h6 {
+        @apply text-sm font-medium;
+    }
+
+    h1,
+    h2,
+    h3,
+    h4,
+    h5,
+    h6 {
+        @apply text-heading tracking-tight;
+    }
+}

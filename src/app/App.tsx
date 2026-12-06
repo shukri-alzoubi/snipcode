@@ -1,9 +1,15 @@
-const App = () => {
-  return (<>
-    <h1 className="text-3xl font-bold text-violet-600">
-      <i className="bi bi-code-slash" /> SnipCode
-    </h1>
-  </>);
+export default function App() {
+  return (
+    <main>
+      <button className="btn btn-primary">Primary</button>
+      <button className="btn btn-secondary">Secondary</button>
+      <button className="btn btn-warning">Warning</button>
+      <button className="btn btn-error">Error</button>
+      <button className="btn btn-body">Body</button>
+      <button className="btn btn-primary">
+        <i className="bi bi-plus-lg" />
+        New snippet
+      </button>
+    </main>
+  )
 }
-
-export default App;
