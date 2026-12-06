@@ -51,7 +51,34 @@
     }
 
     /* --- Cards --- */
+
     .card {
         @apply bg-surface p-5 border border-border rounded-xl shadow-sm;
+    }
+
+    /* --- Badges --- */
+    .badge {
+        @apply inline-flex items-center gap-1 px-2.5 py-1;
+        @apply rounded-full text-xs font-medium;
+    }
+
+    .badge-primary {
+        @apply bg-primary/15 text-primary;
+    }
+
+    .badge-secondary {
+        @apply bg-secondary/15 text-secondary;
+    }
+
+    .badge-warning {
+        @apply bg-warning/15 text-warning;
+    }
+
+    .badge-error {
+        @apply bg-error/15 text-error;
+    }
+
+    .badge-body {
+        @apply bg-body text-content border border-border;
     }
 }
