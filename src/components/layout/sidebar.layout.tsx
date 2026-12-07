@@ -1,4 +1,6 @@
+import { NavLink, matchPath, useLocation } from "react-router-dom";
 import Logo from "./logo.component";
+import { useMemo } from "react";
 
 interface Props {
     className?: string
@@ -6,9 +8,17 @@ interface Props {
     onBackdropClick?: () => void
 }
 
-
-
 function Sidebar({ className, isOpen = false, onBackdropClick }: Props) {
+
+    const { pathname } = useLocation();
+
+    const activeLink = useMemo(() =>
+        pathname === '/snippets/new' ? 'new' :
+            (pathname === '/' ||
+                matchPath('/snippets/:id/edit', pathname) ||
+                matchPath('/snippets/:id', pathname)) ? 'all'
+                : 'unknown', [pathname])
+
     return (<>
         {isOpen && (
             <div
@@ -22,15 +32,21 @@ function Sidebar({ className, isOpen = false, onBackdropClick }: Props) {
 
             <nav className="sidebar-nav">
                 <small>Workspace</small>
-                <a href="/" className="sidebar-link active">
+                <NavLink
+                    to='/'
+                    end
+                    className={`sidebar-link ${activeLink === 'all' ? 'active' : ''}`}>
                     <i className="bi bi-grid"></i>
                     All Snippets
-                </a>
+                </NavLink>
 
-                <a href="/snippets/new" className="sidebar-link">
+                <NavLink
+                    to='/snippets/new'
+                    end
+                    className={`sidebar-link ${activeLink === 'new' ? 'active' : ''}`}>
                     <i className="bi bi-plus-circle"></i>
                     New Snippet
-                </a>
+                </NavLink>
             </nav>
 
             <footer className="sidebar-footer">

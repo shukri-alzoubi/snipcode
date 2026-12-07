@@ -8,7 +8,7 @@ import MainLayout from '../components/layout/main.layout';
 export default function App() {
     return (<Routes>
         <Route element={<MainLayout />}>
-            <Route index path='/' element={<HomePage />} />
+            <Route index element={<HomePage />} />
 
             <Route
                 path='/snippets/new'
