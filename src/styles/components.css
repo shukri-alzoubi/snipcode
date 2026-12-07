@@ -220,6 +220,17 @@
     .layout-page {
         @apply flex-1 p-4 md:p-6;
     }
+
+    /* --- Not Found --- */
+    .not-found {
+        @apply flex flex-col items-center justify-center gap-3;
+        @apply min-h-[60vh] text-center;
+    }
+
+    .not-found h1 {
+        @apply text-7xl text-primary;
+    }
+    
 }
 
 @utility container {
