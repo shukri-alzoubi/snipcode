@@ -140,6 +140,16 @@
         @apply flex flex-col gap-8;
         @apply w-64 min-h-screen shrink-0;
         @apply bg-surface border-r border-border p-4;
+        @apply fixed inset-y-0 left-0 z-50 overflow-y-auto hidden;
+        @apply lg:sticky lg:top-0 lg:flex lg:h-screen;
+    }
+
+    .sidebar.open {
+        @apply flex;
+    }
+
+    .sidebar-backdrop {
+        @apply fixed inset-0 z-40 bg-black/50 lg:hidden;
     }
 
     .sidebar-nav {
@@ -196,6 +206,19 @@
 
     .navbar-toggle {
         @apply lg:hidden;
+    }
+
+    /* --- Main Layout --- */
+    .main-layout {
+        @apply flex min-h-screen;
+    }
+
+    .layout-content {
+        @apply flex flex-col flex-1 min-w-0;
+    }
+
+    .layout-page {
+        @apply flex-1 p-4 md:p-6;
     }
 }
 
