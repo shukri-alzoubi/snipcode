@@ -7,11 +7,14 @@ import "bootstrap-icons/font/bootstrap-icons.css"
 import "./styles/main.css";
 
 import App from './app/App.tsx'
+import { SnippetProvider } from './contexts/snippet.context.tsx';
 
 createRoot(document.getElementById('root')!).render(
   <StrictMode>
     <BrowserRouter>
-      <App />
+      <SnippetProvider>
+        <App />
+      </SnippetProvider>
     </BrowserRouter>
   </StrictMode>,
 )
