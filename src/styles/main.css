@@ -2,31 +2,64 @@
 @import "./components.css";
 
 @custom-variant hover (&:hover);
+@custom-variant dark (&:where(.dark, .dark *));
 
 @theme inline {
+    /* Brand Colors */
+
     --color-primary: var(--color-violet-600);
     --color-secondary: var(--color-slate-500);
     --color-warning: var(--color-amber-500);
     --color-error: var(--color-red-600);
 
-    --color-body: var(--color-gray-50);
-    --color-surface: var(--color-white);
-    --color-border: var(--color-gray-200);
-    --color-content: var(--color-gray-700);
-    --color-muted: var(--color-gray-500);
-
-    --color-heading: var(--color-gray-900);
+    /* Hover Colors */
 
     --color-primary-hover: var(--color-violet-700);
     --color-secondary-hover: var(--color-slate-600);
     --color-warning-hover: var(--color-amber-600);
     --color-error-hover: var(--color-red-700);
-    --color-body-hover: var(--color-gray-200);
+
+    /* Theme Colors */
+
+    --color-body: var(--theme-body);
+    --color-surface: var(--theme-surface);
+    --color-border: var(--theme-border);
+    --color-heading: var(--theme-heading);
+    --color-content: var(--theme-content);
+    --color-muted: var(--theme-muted);
+    --color-body-hover: var(--theme-body-hover);
 }
 
 @layer base {
+
+    :root {
+        --theme-body: var(--color-gray-50);
+        --theme-surface: var(--color-white);
+        --theme-border: var(--color-gray-200);
+        --theme-heading: var(--color-gray-900);
+        --theme-content: var(--color-gray-700);
+        --theme-muted: var(--color-gray-500);
+        --theme-body-hover: var(--color-gray-200);
+
+        color-scheme: light;
+    }
+
+    :root.dark {
+        --theme-body: var(--color-gray-950);
+        --theme-surface: var(--color-gray-900);
+        --theme-border: var(--color-gray-700);
+        --theme-heading: var(--color-gray-50);
+        --theme-content: var(--color-gray-300);
+        --theme-muted: var(--color-gray-400);
+        --theme-body-hover: var(--color-gray-800);
+
+        color-scheme: dark;
+    }
+
     body {
         @apply bg-body text-content font-sans antialiased;
+        @apply transition-colors duration-200;
+        @apply motion-reduce:transition-none;
     }
 
     p {

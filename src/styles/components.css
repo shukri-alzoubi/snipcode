@@ -64,18 +64,22 @@
 
     .badge-primary {
         @apply bg-primary/15 text-primary;
+        @apply dark:text-violet-400;
     }
 
     .badge-secondary {
         @apply bg-secondary/15 text-secondary;
+        @apply dark:text-slate-300;
     }
 
     .badge-warning {
         @apply bg-warning/15 text-warning;
+        @apply dark:text-amber-400;
     }
 
     .badge-error {
         @apply bg-error/15 text-error;
+        @apply dark:text-red-400;
     }
 
     .badge-body {
@@ -166,10 +170,12 @@
         @apply text-sm font-medium text-muted;
         @apply hover:bg-primary/10 hover:text-primary;
         @apply transition-colors duration-150;
+        @apply dark:hover:text-violet-400;
     }
 
     .sidebar-link.active {
         @apply bg-primary/10 text-primary;
+        @apply dark:text-violet-400;
     }
 
     .sidebar-footer {
@@ -229,8 +235,9 @@
 
     .not-found h1 {
         @apply text-7xl text-primary;
+        @apply dark:text-violet-400;
     }
-    
+
 }
 
 @utility container {

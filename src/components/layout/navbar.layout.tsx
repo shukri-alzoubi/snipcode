@@ -1,5 +1,6 @@
 import { useMemo } from "react";
 import { matchPath, useLocation } from "react-router-dom";
+import useTheme from "../../hooks/useTheme";
 
 interface Props {
     className?: string
@@ -8,6 +9,8 @@ interface Props {
 
 function Navbar({ className, onToggleSidebar }: Props) {
     const { pathname } = useLocation();
+
+    const {theme, toggleTheme} = useTheme();
 
     const activeLinkTitle = useMemo(() => {
         if (pathname === '/') return 'All Snippets';
@@ -34,8 +37,14 @@ function Navbar({ className, onToggleSidebar }: Props) {
         </div>
 
         <div className="navbar-end">
-            <button className="navbar-button" type="button" aria-label="Toggle theme">
-                <i className="bi bi-moon" aria-hidden="true"></i>
+            <button
+                className="navbar-button"
+                type="button"
+                aria-label={`Switch to ${theme === 'light' ? 'dark' : 'light'} mode`}
+                onClick={toggleTheme}>
+                    <i 
+                    className={`bi bi-${theme === 'light' ? 'moon' : 'sun'}-fill`} 
+                    aria-hidden="true"></i>
             </button>
         </div>
     </header>);
