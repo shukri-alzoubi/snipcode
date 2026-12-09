@@ -11,6 +11,7 @@ interface SnippetContextType {
     deleteSnippet: (id: string) => void
 }
 
+// eslint-disable-next-line react-refresh/only-export-components
 export const SnippetContext =
     createContext<SnippetContextType | null>(null)
 

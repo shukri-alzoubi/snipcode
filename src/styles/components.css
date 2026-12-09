@@ -238,6 +238,52 @@
         @apply dark:text-violet-400;
     }
 
+    /* --- Snippet Card --- */
+    .snippet-card-meta {
+        @apply flex flex-wrap items-center gap-2;
+    }
+
+    .snippet-card-description {
+        @apply text-muted line-clamp-2 wrap-break-word;
+    }
+
+    .snippet-card-code {
+        @apply bg-body border border-border rounded-lg;
+        @apply p-3 text-xs font-mono;
+        @apply min-h-12 max-h-40 overflow-hidden;
+    }
+
+    .snippet-card-tags {
+        @apply flex flex-wrap gap-1;
+    }
+
+    .snippet-card-footer {
+        @apply flex items-center justify-between flex-wrap gap-2;
+        @apply border-t border-border pt-3 mt-auto;
+    }
+
+    .snippet-card {
+        @apply flex flex-col gap-3 min-w-0;
+    }
+
+    /* --- Empty State --- */
+    /* Empty State */
+
+    .empty-state-icon {
+        @apply inline-flex items-center justify-center;
+        @apply size-16 rounded-full bg-primary/10;
+        @apply text-primary text-3xl;
+        @apply dark:text-violet-400;
+    }
+
+    .empty-state p {
+        @apply text-muted max-w-sm;
+    }
+
+    .empty-state {
+        @apply flex flex-col items-center justify-center;
+        @apply text-center gap-3 py-12;
+    }
 }
 
 @utility container {
