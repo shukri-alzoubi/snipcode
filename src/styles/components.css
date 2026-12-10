@@ -138,6 +138,35 @@
         @apply flex items-center gap-2;
     }
 
+    /* Form Validation */
+
+    .input.is-invalid,
+    .textarea.is-invalid {
+        @apply border-error focus:border-error focus:ring-error/20;
+    }
+
+    .form-error {
+        @apply text-error dark:text-red-400;
+    }
+
+    /* Snippet Form */
+
+    .snippet-form-row {
+        @apply grid grid-cols-1 sm:grid-cols-2 gap-4;
+    }
+
+    .snippet-form-code {
+        @apply font-mono text-sm min-h-64 bg-body;
+    }
+
+    .snippet-form-actions {
+        @apply border-t border-border pt-4 flex-wrap;
+    }
+
+    .snippet-form {
+        @apply w-full max-w-4xl mx-auto;
+    }
+
 
     /* --- Sidebar --- */
     .sidebar {
@@ -284,6 +313,24 @@
         @apply flex flex-col items-center justify-center;
         @apply text-center gap-3 py-12;
     }
+
+    /* Snippet Editor Page */
+
+    .snippet-editor-page {
+        @apply flex flex-col gap-4 w-full max-w-4xl mx-auto;
+    }
+    
+    .snippet-editor-back {
+        @apply inline-flex items-center gap-2;
+        @apply text-sm text-muted hover:text-primary;
+        @apply dark:hover:text-violet-400;
+        @apply self-start transition-colors duration-150;
+    }
+
+    .snippet-editor-header p {
+        @apply text-muted mt-1;
+    }
+
 }
 
 @utility container {
