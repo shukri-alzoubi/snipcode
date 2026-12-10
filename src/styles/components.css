@@ -296,7 +296,6 @@
     }
 
     /* --- Empty State --- */
-    /* Empty State */
 
     .empty-state-icon {
         @apply inline-flex items-center justify-center;
@@ -314,12 +313,12 @@
         @apply text-center gap-3 py-12;
     }
 
-    /* Snippet Editor Page */
+    /* --- Snippet Editor Page --- */
 
     .snippet-editor-page {
         @apply flex flex-col gap-4 w-full max-w-4xl mx-auto;
     }
-    
+
     .snippet-editor-back {
         @apply inline-flex items-center gap-2;
         @apply text-sm text-muted hover:text-primary;
@@ -329,6 +328,68 @@
 
     .snippet-editor-header p {
         @apply text-muted mt-1;
+    }
+
+
+    /* --- Snippet Page --- */
+    .snippet-description {
+        @apply whitespace-pre-wrap wrap-break-word;
+    }
+
+    .snippet-code {
+        @apply bg-body border border-border rounded-lg;
+        @apply p-4 text-sm font-mono overflow-x-auto;
+    }
+
+    .snippet-section {
+        @apply flex flex-col gap-2 min-w-0;
+    }
+
+    .snippet-timestamps {
+        @apply grid grid-cols-1 sm:grid-cols-2 gap-4;
+        @apply border-t border-border pt-4;
+    }
+
+    .snippet-details {
+        @apply flex flex-col gap-5 min-w-0;
+    }
+
+    .snippet-page {
+        @apply flex flex-col gap-4 w-full max-w-5xl mx-auto;
+    }
+
+
+    /* --- Confirmation Modal --- */
+
+    .modal-icon {
+        @apply inline-flex items-center justify-center;
+        @apply size-12 rounded-full bg-error/10;
+        @apply text-error text-2xl dark:text-red-400;
+    }
+
+    .modal-content p {
+        @apply text-muted wrap-break-word;
+    }
+
+    .modal-actions {
+        @apply flex items-center justify-end;
+        @apply flex-wrap gap-2 mt-2;
+    }
+
+    .modal-content {
+        @apply flex flex-col gap-3;
+    }
+
+    .modal::backdrop {
+        @apply bg-black/50 backdrop-blur-sm;
+    }
+
+    .modal {
+        @apply fixed inset-0 m-auto;
+        @apply w-[calc(100%-2rem)] max-w-md;
+        @apply max-h-[calc(100%-2rem)] overflow-y-auto;
+        @apply bg-surface text-content;
+        @apply border border-border rounded-xl shadow-xl p-5;
     }
 
 }

@@ -49,7 +49,7 @@ function SnippetEditorPage() {
     }
 
     return (<section className="snippet-editor-page">
-        <Link to="/" className='snippet-editor-back'>
+        <Link to={isEditing ? `/snippets/${id}` : '/'} className='snippet-editor-back'>
             <i className="bi bi-arrow-left" aria-hidden="true"></i>
             Back to snippets
         </Link>
