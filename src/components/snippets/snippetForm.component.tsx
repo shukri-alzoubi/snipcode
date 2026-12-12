@@ -89,7 +89,7 @@ function SnippetForm({
             title: form.title.trim(),
             description: form.description.trim(),
             language: form.language.trim(),
-            category: form.language.trim(),
+            category: form.category.trim(),
             tags,
         })
     }
