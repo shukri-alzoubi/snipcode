@@ -1,5 +1,6 @@
 import { Link } from "react-router-dom";
 import type { Snippet } from "../../models/snippet.model";
+import useClipboard from "../../hooks/useClipboard";
 
 interface Props {
     snippet: Snippet
@@ -10,6 +11,9 @@ function SnippetCard({
     snippet,
     className,
 }: Props) {
+
+    const {status, copy} = useClipboard();
+
     return (<article className={`card snippet-card ${className}`}>
         <div className="snippet-card-meta">
             <span className="badge badge-primary">{snippet.language}</span>
@@ -47,6 +51,22 @@ function SnippetCard({
                 {' '}
                 {new Date(snippet.updatedAt).toLocaleDateString()}
             </small>
+
+            <div className="snippet-card-actions">
+                <button 
+                type="button"
+                className={`btn btn-body btn-copy ${status}`}
+                onClick={() => copy(snippet.code)}
+                >
+                    <i className={`bi ${
+                        status === 'copied' ? 'bi-check-lg'
+                        :status === 'error' ? 'bi-exclamation-circle'
+                        : 'bi-copy'
+                    }`}></i>
+
+                    {status === 'copied' ? 'Copied!' : status === 'error' ? 'Failed' : 'Copy'}
+                </button>
+            </div>
 
             <Link
                 to={`/snippets/${snippet.id}`}

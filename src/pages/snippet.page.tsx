@@ -3,10 +3,12 @@ import useSnippets from '../hooks/useSnippets';
 import EmptyState from '../components/feedback/emptyState.component';
 import { useState } from 'react';
 import ConfirmModal from '../components/modals/confirmModal.component';
+import useClipboard from '../hooks/useClipboard';
 
 function SnippetPage() {
-    const { id } = useParams()
     const navigate = useNavigate();
+    const { id } = useParams()
+    const { status, copy } = useClipboard();
 
     const {
         getSnippet,
@@ -83,7 +85,33 @@ function SnippetPage() {
             </div>)}
 
             <div className="snippet-section">
-                <h3>Source code</h3>
+                <div className="snippet-section-header">
+                    <h3>Source code</h3>
+
+                    <button
+                        type="button"
+                        className={`btn btn-body btn-sm btn-copy ${status}`}
+                        onClick={() => copy(snippet.code)}
+                        aria-live="polite"
+                    >
+                        <i
+                            className={`bi ${status === 'copied'
+                                ? 'bi-check-lg'
+                                : status === 'error'
+                                    ? 'bi-exclamation-circle'
+                                    : 'bi-copy'
+                                }`}
+                            aria-hidden="true"
+                        />
+
+                        {status === 'copied'
+                            ? 'Copied!'
+                            : status === 'error'
+                                ? 'Failed'
+                                : 'Copy code'}
+                    </button>
+                </div>
+
                 <pre className="snippet-code">
                     <code>{snippet.code}</code>
                 </pre>
