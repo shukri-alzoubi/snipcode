@@ -9,7 +9,7 @@ describe('useLocaltorage', () => {
     it('returns the initial value when storage is empty', () => {
         const { result } = renderHook(() => useLocalStorage('theme', 'light'));
         expect(result.current[0]).toBe('light');
-    });
+    })
 
 
     // --- CHECK STORED VALUE ---
@@ -17,7 +17,7 @@ describe('useLocaltorage', () => {
         localStorage.setItem('theme', JSON.stringify('dark'));
         const { result } = renderHook(() => useLocalStorage('theme', 'light'));
         expect(result.current[0]).toBe('dark')
-    });
+    })
 
 
     // --- CHECK STORAGE PERSISTENT ---
