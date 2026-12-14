@@ -11,5 +11,9 @@ export default defineConfig({
   test: {
     environment: 'jsdom',
     setupFiles: './src/tests/setup.ts',
+    env: {
+        DEBUG_PRINT_LIMIT: '0'
+    },
+    silent: true,
   }
 })

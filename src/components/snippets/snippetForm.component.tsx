@@ -105,7 +105,7 @@ function SnippetForm({
             <label htmlFor="title" className="label">Title *</label>
 
             <input
-                id="input"
+                id="title"
                 type="text"
                 className={`input ${errors.title ? 'is-invalid' : ''}`}
                 aria-invalid={Boolean(errors.title)}
