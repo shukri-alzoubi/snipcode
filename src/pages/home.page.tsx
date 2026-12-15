@@ -66,7 +66,7 @@ export default function HomePage() {
     return (<div className='flex flex-col gap-3'>
         <header className='flex justify-between align-center'>
             <div>
-                <h3>All Snippets</h3>
+                <h2>All snippets</h2>
                 <p>Manage your personal code collection</p>
             </div>
 
