@@ -113,7 +113,7 @@ Data is specific to the browser and website origin. Clearing browser storage may
 
 ## License
 
-See the [LICENSE](LICENSE) file for license information.
+This project is licensed under the [MIT License](LICENSE).
 
 ## Author
 
