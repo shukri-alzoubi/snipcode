@@ -39,7 +39,7 @@ describe('SnippetForm', () => {
     it('validates required fields', () => {
         const onSubmit = vi.fn()
         render(<SnippetForm onSubmit={onSubmit} onCancel={vi.fn()} />);
-        fireEvent.click(screen.getByRole('button', { name: 'Create Snippet' }));
+        fireEvent.click(screen.getByRole('button', { name: 'Create snippet' }));
 
         expect(screen.getByText('Title is required.')).toBeTruthy();
         expect(screen.getByText('Language is required.')).toBeTruthy();
@@ -60,7 +60,7 @@ describe('SnippetForm', () => {
         fireEvent.change(formFields.category, { target: { value: '   ' } });
         fireEvent.change(formFields.code, { target: { value: '   ' } });
 
-        fireEvent.click(screen.getByRole('button', { name: 'Create Snippet' }));
+        fireEvent.click(screen.getByRole('button', { name: 'Create snippet' }));
 
         expect(screen.getAllByRole('alert')).toHaveLength(4);
         expect(onSubmit).not.toHaveBeenCalled();
@@ -80,7 +80,7 @@ describe('SnippetForm', () => {
         fireEvent.change(formFields.code, { target: { value: snippetInput.code } });
         fireEvent.change(formFields.tags, { target: { value: snippetInput.tags.join(', ') } });
 
-        fireEvent.click(screen.getByRole('button', { name: 'Create Snippet' }));
+        fireEvent.click(screen.getByRole('button', { name: 'Create snippet' }));
 
         expect(onSubmit).toHaveBeenCalledTimes(1);
         expect(onSubmit).toHaveBeenCalledWith(snippetInput);
@@ -99,7 +99,7 @@ describe('SnippetForm', () => {
             target: { value: 'date, helper, date, , helper, ' }
         });
 
-        fireEvent.click(screen.getByRole('button', { name: 'Create Snippet' }));
+        fireEvent.click(screen.getByRole('button', { name: 'Create snippet' }));
 
         expect(onSubmit).toHaveBeenCalledWith({
             ...snippetInput,
@@ -119,7 +119,7 @@ describe('SnippetForm', () => {
             onCancel={vi.fn()} />);
 
         fireEvent.change(screen.getByLabelText(/^Code/i), { target: { value: code } });
-        fireEvent.click(screen.getByRole('button', { name: 'Create Snippet' }));
+        fireEvent.click(screen.getByRole('button', { name: 'Create snippet' }));
 
         expect(onSubmit).toHaveBeenCalledWith({
             ...snippetInput,

@@ -13,7 +13,7 @@ function SnippetForm({
     initialValues,
     onSubmit,
     onCancel,
-    submitLabel = 'Create Snippet',
+    submitLabel = 'Create snippet',
     className = '',
 }: Props) {
 
